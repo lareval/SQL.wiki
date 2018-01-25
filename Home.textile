@@ -92,3 +92,43 @@ o	любое множество из двух и более логи- чески
 
 
 ***
+
+
+ОГРАНИЧЕНИЯ
+1) первичного ключа
+CREATE TABLE person
+(person_id SMALLINT UNSIGNED,
+fname VARCHAR(20),
+lname VARCHAR(20),
+gender CHAR(1),
+birth_date DATE,
+address VARCHAR(30),
+city VARCHAR(20),
+state VARCHAR(20),
+country VARCHAR(20),
+postal_code VARCHAR(20),
+CONSTRAINT pk_person PRIMARY KEY (person_id)
+);
+
+Данное ограничение является ограничением первичного ключа (primarykey constraint). Оно накладывается на столбец
+person_id и получает имя pk_person
+
+2)проверочное ограничение (check constraint), ограничивающее допустимые значения конкретного столбца. MySQL позволяет вводить в описание столбца проверочное ограничение:
+gender CHAR(1) CHECK (gender IN ('M','F')),
+
+или
+gender ENUM('M','F')
+
+ВНЕШНИЙ ключ
+***
+CREATE TABLE favorite_food
+> (person_id SMALLINT UNSIGNED,
+> food VARCHAR(20),
+> CONSTRAINT pk_favorite_food PRIMARY KEY (person_id, food),
+> CONSTRAINT fk_person_id FOREIGN KEY (person_id)
+> REFERENCES person (person_id)
+> );
+
+
+• Поскольку у человека может быть несколько любимых блюд, одного столбца person_id для обеспечения уникальности в таблице недостаточно. Поэтому первичный ключ данной таблицы состоит из двух столбцов:
+person_id и food.
